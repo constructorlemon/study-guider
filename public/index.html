@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Study Guider — clearer homework help</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">✦</span>
+          <span>Study Guider</span>
+          <span class="beta-tag">v1</span>
+        </div>
+        <p class="sidebar-intro">A calmer place to turn confusing homework into useful practice.</p>
+
+        <nav class="main-nav" aria-label="Study Guider sections">
+          <button class="nav-item active" data-view="ask" type="button">
+            <span class="nav-number">01</span>
+            <span>
+              <strong>Ask for clarity</strong>
+              <small>Understand the stuck part</small>
+            </span>
+          </button>
+          <button class="nav-item" data-view="worksheet" type="button">
+            <span class="nav-number">02</span>
+            <span>
+              <strong>Make a worksheet</strong>
+              <small>Practice, then check</small>
+            </span>
+          </button>
+          <button class="nav-item" data-view="upload" type="button">
+            <span class="nav-number">03</span>
+            <span>
+              <strong>Upload your work</strong>
+              <small>Keep a local study trail</small>
+            </span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="privacy-card">
+          <span class="privacy-icon">⌂</span>
+          <div>
+            <strong>Private by default</strong>
+            <p>Your saved items stay on this computer for now.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="hero">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Middle school study companion</div>
+            <h1>Make confusing homework feel <em>clearer.</em></h1>
+            <p class="hero-copy">Ask one question, get a patient explanation, then turn the idea into practice you can actually use.</p>
+          </div>
+          <div class="coach-pill"><span></span> AI study coach</div>
+        </header>
+
+        <section class="view active-view" id="view-ask" data-panel="ask">
+          <div class="section-heading">
+            <div class="section-number">01</div>
+            <div>
+              <h2>Ask for clarity</h2>
+              <p>Start with the part that made you pause. You can ask for an easier or harder explanation.</p>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <form class="card question-card" id="ask-form">
+              <div class="card-kicker">YOUR QUESTION</div>
+              <label class="sr-only" for="question-input">What do you want help with?</label>
+              <textarea id="question-input" rows="7" placeholder="Example: I can solve the first step, but I don't understand why we divide by 3 here."></textarea>
+              <div class="form-controls">
+                <label>
+                  <span>Explain it for</span>
+                  <select id="learner-level">
+                    <option>Middle school</option>
+                    <option>Upper elementary</option>
+                    <option>High school</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Make it</span>
+                  <select id="explanation-style">
+                    <option>Clear and friendly</option>
+                    <option>Short and simple</option>
+                    <option>More challenging</option>
+                  </select>
+                </label>
+              </div>
+              <button class="primary-button" id="ask-submit" type="submit">
+                <span>Explain this</span><span class="button-arrow">↗</span>
+              </button>
+              <p class="form-hint">Study Guider asks the AI only when you press the button. Your key stays on the server.</p>
+            </form>
+
+            <aside class="card idea-card">
+              <div class="idea-spark">✦</div>
+              <p class="card-kicker">TRY STARTING WITH</p>
+              <button class="idea-button" type="button" data-example="What is the difference between area and perimeter?">“What is the difference between area and perimeter?” <span>↗</span></button>
+              <button class="idea-button" type="button" data-example="Can you give me a simpler example of a theme in a story?">“Can you give me a simpler example of a theme?” <span>↗</span></button>
+              <button class="idea-button" type="button" data-example="Make me three practice questions about solving one-step equations.">“Make me three practice questions.” <span>↗</span></button>
+              <div class="safety-note"><span>✓</span><p>If the answer is uncertain, the guide should say so and ask for clarification.</p></div>
+            </aside>
+          </div>
+          <div class="card result-card" id="ask-result" hidden>
+            <div class="result-header"><div><div class="card-kicker">YOUR STUDY GUIDE</div><h3>Here is a clearer way to see it</h3></div><span class="local-badge">Saved locally</span></div>
+            <div class="answer-body" id="ask-answer"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-worksheet" data-panel="worksheet" hidden>
+          <div class="section-heading">
+            <div class="section-number">02</div>
+            <div>
+              <h2>Make a worksheet</h2>
+              <p>Turn one skill into printable practice with an answer key right after it.</p>
+            </div>
+          </div>
+          <form class="card worksheet-form" id="worksheet-form">
+            <div class="card-kicker">PRACTICE BUILDER</div>
+            <div class="worksheet-fields">
+              <label class="wide-field">Skill or topic
+                <input id="worksheet-topic" required placeholder="Example: multiplying fractions" />
+              </label>
+              <label>Questions
+                <select id="worksheet-count">
+                  <option>5</option>
+                  <option>8</option>
+                  <option>10</option>
+                </select>
+              </label>
+            </div>
+            <button class="primary-button" id="worksheet-submit" type="submit"><span>Build my worksheet</span><span class="button-arrow">↗</span></button>
+            <p class="form-hint">The answer key is included after the worksheet so it is easy to print or check later.</p>
+          </form>
+          <div class="card result-card" id="worksheet-result" hidden>
+            <div class="result-header"><div><div class="card-kicker">YOUR WORKSHEET</div><h3>Ready to practice</h3></div><div class="download-actions"><button class="secondary-button" id="download-worksheet" type="button">Download worksheet</button><button class="secondary-button" id="download-key" type="button">Download answer key</button></div></div>
+            <div class="answer-body" id="worksheet-answer"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-upload" data-panel="upload" hidden>
+          <div class="section-heading">
+            <div class="section-number">03</div>
+            <div>
+              <h2>Upload your work</h2>
+              <p>Keep a PDF of your homework close while you ask questions and study.</p>
+            </div>
+          </div>
+          <div class="upload-grid">
+            <label class="card upload-dropzone" for="pdf-input">
+              <span class="upload-icon">↑</span>
+              <span class="card-kicker">PDF ONLY</span>
+              <strong>Choose a PDF of your work</strong>
+              <span class="upload-subtitle">It is saved in this browser only for now.</span>
+              <span class="secondary-button">Choose file</span>
+              <input id="pdf-input" type="file" accept="application/pdf,.pdf" />
+            </label>
+            <div class="card upload-list-card">
+              <div class="card-kicker">YOUR STUDY SHELF</div>
+              <h3>Saved locally</h3>
+              <p class="muted-copy">These sample items and uploads stay on this computer. The server never receives your PDF.</p>
+              <div id="upload-list" class="upload-list"></div>
+            </div>
+          </div>
+          <div class="tip-banner"><span>Tip</span><p>After uploading, ask your question in <button type="button" data-view-jump="ask">Ask for clarity</button> and include the page or problem you want to discuss.</p></div>
+        </section>
+
+        <section class="study-shelf card" aria-label="Recent study questions">
+          <div class="shelf-heading">
+            <div><div class="card-kicker">A LITTLE STUDY TRAIL</div><h3>Recent questions</h3></div>
+            <span class="local-badge">Saved locally</span>
+          </div>
+          <div id="recent-questions" class="recent-questions"></div>
+        </section>
+
+        <footer class="app-footer">
+          <span>Study Guider · Version 1</span>
+          <span>Saves on this computer only for now</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/storage.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>
