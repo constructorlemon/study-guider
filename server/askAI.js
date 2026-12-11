@@ -7,10 +7,16 @@ const {
   getFreshKeyAfterOpenAIRejection,
 } = require('./getKey');
 
-const projectRoot = path.join(__dirname, '..');
+function projectFile(fileName) {
+  const candidates = [
+    path.join(process.cwd(), fileName),
+    path.join(__dirname, '..', fileName),
+  ];
+  return candidates.find((filePath) => fs.existsSync(filePath)) || candidates[0];
+}
 
 function readAiInstructions() {
-  const brief = fs.readFileSync(path.join(projectRoot, 'BRIEF.md'), 'utf8');
+  const brief = fs.readFileSync(projectFile('BRIEF.md'), 'utf8');
   const heading = '## My AI’s instructions';
   const start = brief.indexOf(heading);
   if (start === -1) {
@@ -23,7 +29,7 @@ function readAiInstructions() {
 }
 
 function readModelName() {
-  const notes = fs.readFileSync(path.join(projectRoot, 'NOTES.md'), 'utf8');
+  const notes = fs.readFileSync(projectFile('NOTES.md'), 'utf8');
   const match = notes.match(/^OpenAI model:\s*(\S+)\s*$/m);
   if (!match) {
     throw new Error('The OpenAI model is missing from NOTES.md.');

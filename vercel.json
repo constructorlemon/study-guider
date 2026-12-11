@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/ask.js": {
+      "includeFiles": [
+        "BRIEF.md",
+        "NOTES.md"
+      ]
+    }
+  }
+}
