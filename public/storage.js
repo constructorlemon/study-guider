@@ -1,6 +1,7 @@
 'use strict';
 
 const STORAGE_KEY = 'study-guider-state-v1';
+const defaultTheme = { color: 'lavender', style: 'soft' };
 const starterState = {
   recentQuestions: [
     {
@@ -13,6 +14,7 @@ const starterState = {
     },
   ],
   uploads: [],
+  theme: defaultTheme,
 };
 
 function cloneStarterState() {
@@ -26,6 +28,10 @@ function readState() {
       return {
         recentQuestions: Array.isArray(saved.recentQuestions) ? saved.recentQuestions : [],
         uploads: Array.isArray(saved.uploads) ? saved.uploads : [],
+        theme: {
+          color: saved.theme?.color || defaultTheme.color,
+          style: saved.theme?.style || defaultTheme.style,
+        },
       };
     }
   } catch {
@@ -66,8 +72,16 @@ function saveUpload(file) {
   return state;
 }
 
+function saveTheme(color, style) {
+  const state = readState();
+  state.theme = { color, style };
+  writeState(state);
+  return state;
+}
+
 window.StudyStorage = {
   readState,
   addQuestion,
   saveUpload,
+  saveTheme,
 };

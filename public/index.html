@@ -57,7 +57,40 @@
             <h1>Make confusing homework feel <em>clearer.</em></h1>
             <p class="hero-copy">Ask one question, get a patient explanation, then turn the idea into practice you can actually use.</p>
           </div>
-          <div class="coach-pill"><span></span> AI study coach</div>
+          <div class="hero-actions">
+            <div class="coach-pill"><span></span> AI study coach</div>
+            <button class="theme-tool-button" id="theme-toggle" type="button" aria-expanded="false" aria-controls="theme-panel" title="Customize the page theme">
+              <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                <path d="m14.5 4.5 5 5M4 20l3.5-.8L19 7.7a2.1 2.1 0 0 0-3-3L4.5 16.2 4 20Z"></path>
+                <path d="m13 6 5 5"></path>
+              </svg>
+              <span class="sr-only">Customize theme</span>
+            </button>
+            <div class="theme-panel" id="theme-panel" hidden>
+              <div class="theme-panel-heading">
+                <div>
+                  <div class="card-kicker">MAKE IT YOURS</div>
+                  <strong>Page theme</strong>
+                </div>
+                <button class="theme-close" id="theme-close" type="button" aria-label="Close theme picker">×</button>
+              </div>
+              <div class="theme-section-label">Color</div>
+              <div class="theme-swatches" role="radiogroup" aria-label="Theme color">
+                <button class="theme-swatch" data-theme-color="lavender" type="button" role="radio" aria-label="Lavender" title="Lavender"><span></span></button>
+                <button class="theme-swatch" data-theme-color="pink" type="button" role="radio" aria-label="Pink" title="Pink"><span></span></button>
+                <button class="theme-swatch" data-theme-color="sky" type="button" role="radio" aria-label="Sky blue" title="Sky blue"><span></span></button>
+                <button class="theme-swatch" data-theme-color="sunshine" type="button" role="radio" aria-label="Sunshine yellow" title="Sunshine yellow"><span></span></button>
+                <button class="theme-swatch" data-theme-color="white" type="button" role="radio" aria-label="White" title="White"><span></span></button>
+              </div>
+              <div class="theme-section-label">Style</div>
+              <div class="theme-style-options" role="radiogroup" aria-label="Theme style">
+                <button class="style-option" data-theme-style="soft" type="button" role="radio"><span class="style-preview style-preview-soft"></span>Soft &amp; rounded</button>
+                <button class="style-option" data-theme-style="clean" type="button" role="radio"><span class="style-preview style-preview-clean"></span>Clean &amp; simple</button>
+                <button class="style-option" data-theme-style="playful" type="button" role="radio"><span class="style-preview style-preview-playful"></span>Playful</button>
+              </div>
+              <p class="theme-note">Your choice saves on this computer only.</p>
+            </div>
+          </div>
         </header>
 
         <section class="view active-view" id="view-ask" data-panel="ask">

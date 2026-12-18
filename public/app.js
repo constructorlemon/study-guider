@@ -4,6 +4,30 @@ const $ = (selector) => document.querySelector(selector);
 let worksheetText = '';
 let toastTimer;
 
+function applyTheme(theme) {
+  const color = theme.color || 'lavender';
+  const style = theme.style || 'soft';
+  document.body.dataset.themeColor = color;
+  document.body.dataset.themeStyle = style;
+
+  document.querySelectorAll('.theme-swatch').forEach((button) => {
+    const selected = button.dataset.themeColor === color;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-checked', String(selected));
+  });
+  document.querySelectorAll('.style-option').forEach((button) => {
+    const selected = button.dataset.themeStyle === style;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-checked', String(selected));
+  });
+}
+
+function closeThemePanel() {
+  const panel = $('#theme-panel');
+  panel.hidden = true;
+  $('#theme-toggle').setAttribute('aria-expanded', 'false');
+}
+
 function showToast(message) {
   const toast = $('#toast');
   toast.textContent = message;
@@ -162,6 +186,38 @@ document.querySelectorAll('.idea-button').forEach((button) => {
   });
 });
 
+$('#theme-toggle').addEventListener('click', () => {
+  const panel = $('#theme-panel');
+  panel.hidden = !panel.hidden;
+  $('#theme-toggle').setAttribute('aria-expanded', String(!panel.hidden));
+});
+
+$('#theme-close').addEventListener('click', closeThemePanel);
+
+document.addEventListener('click', (event) => {
+  const panel = $('#theme-panel');
+  const toggle = $('#theme-toggle');
+  if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) {
+    closeThemePanel();
+  }
+});
+
+document.querySelectorAll('.theme-swatch').forEach((button) => {
+  button.addEventListener('click', () => {
+    const theme = StudyStorage.saveTheme(button.dataset.themeColor, document.body.dataset.themeStyle || 'soft').theme;
+    applyTheme(theme);
+    showToast('Color saved.');
+  });
+});
+
+document.querySelectorAll('.style-option').forEach((button) => {
+  button.addEventListener('click', () => {
+    const theme = StudyStorage.saveTheme(document.body.dataset.themeColor || 'lavender', button.dataset.themeStyle).theme;
+    applyTheme(theme);
+    showToast('Style saved.');
+  });
+});
+
 $('#ask-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const question = $('#question-input').value.trim();
@@ -238,5 +294,6 @@ $('#pdf-input').addEventListener('change', (event) => {
   event.target.value = '';
 });
 
+applyTheme(StudyStorage.readState().theme);
 renderRecentQuestions();
 renderUploads();
