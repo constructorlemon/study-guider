@@ -196,6 +196,15 @@ h1 em { color: var(--teal); font-family: Georgia, serif; font-weight: 500; }
 .style-preview-soft { border-radius: 8px; }
 .style-preview-clean { border-radius: 2px; }
 .style-preview-playful { border-radius: 50% 7px 50% 7px; transform: rotate(-8deg); }
+.season-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.season-option { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink); font-size: 11px; text-align: left; }
+.season-option span { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border-radius: 8px; background: #f6efff; color: var(--teal-dark); font-size: 14px; }
+.season-option:hover, .season-option.selected { border-color: #d9cff1; background: #faf7ff; }
+.season-option[data-theme-season="christmas"] span { background: #e8f6e8; color: #3f9a73; }
+.season-option[data-theme-season="halloween"] span { background: #f7e3ff; color: #8a57a8; }
+.season-option[data-theme-season="spring"] span { background: #e7f7e8; color: #69a47a; }
+.season-option[data-theme-season="ocean"] span { background: #e0f2ff; color: #4e92c4; }
+.season-option[data-theme-season="autumn"] span { background: #fff0d8; color: #b7794a; }
 .theme-note { margin: 15px 0 0; color: #9a94a9; font-size: 10px; line-height: 1.4; }
 
 .section-heading { display: flex; gap: 17px; align-items: flex-start; margin-bottom: 22px; }
@@ -336,6 +345,81 @@ body[data-theme-color="white"] {
   --aqua: #eeeaff;
 }
 
+body[data-theme-season="christmas"] {
+  --page-yellow: rgba(255, 220, 190, .35);
+  --page-pink: rgba(244, 183, 201, .26);
+  --page-blue: rgba(195, 225, 255, .34);
+  --sidebar-start: #d9eefb;
+  --sidebar-mid: #f4c5d5;
+  --sidebar-end: #d8efda;
+  --teal: #3e927b;
+  --teal-dark: #2f735f;
+  --aqua: #e2f5ed;
+}
+
+body[data-theme-season="halloween"] {
+  --page-yellow: rgba(255, 190, 100, .34);
+  --page-pink: rgba(217, 170, 239, .34);
+  --page-blue: rgba(96, 74, 135, .24);
+  --sidebar-start: #d9b3e8;
+  --sidebar-mid: #f5bc93;
+  --sidebar-end: #33284f;
+  --teal: #9c5bb7;
+  --teal-dark: #714183;
+  --aqua: #f0dcfb;
+}
+
+body[data-theme-season="spring"] {
+  --page-yellow: rgba(250, 233, 160, .32);
+  --page-pink: rgba(247, 195, 214, .28);
+  --page-blue: rgba(181, 226, 203, .38);
+  --sidebar-start: #c9efd7;
+  --sidebar-mid: #e8c8ee;
+  --sidebar-end: #fff0b4;
+  --teal: #67a982;
+  --teal-dark: #4d8666;
+  --aqua: #e2f6e7;
+}
+
+body[data-theme-season="ocean"] {
+  --page-yellow: rgba(240, 232, 164, .25);
+  --page-pink: rgba(191, 205, 242, .24);
+  --page-blue: rgba(120, 196, 235, .5);
+  --sidebar-start: #a9dff3;
+  --sidebar-mid: #b7c8f2;
+  --sidebar-end: #cbeedc;
+  --teal: #4f9ec0;
+  --teal-dark: #387c9d;
+  --aqua: #dff4ff;
+}
+
+body[data-theme-season="autumn"] {
+  --page-yellow: rgba(246, 205, 116, .44);
+  --page-pink: rgba(238, 174, 170, .3);
+  --page-blue: rgba(197, 180, 222, .25);
+  --sidebar-start: #f3c98e;
+  --sidebar-mid: #eab1b4;
+  --sidebar-end: #cbc2e7;
+  --teal: #b27d54;
+  --teal-dark: #8e5e3d;
+  --aqua: #fff0d7;
+}
+
+.app-shell { position: relative; z-index: 1; }
+body::before, body::after { position: fixed; z-index: 0; pointer-events: none; opacity: .28; font-family: Georgia, serif; letter-spacing: .55em; }
+body::before { content: ""; top: 11%; right: 3%; font-size: 24px; }
+body::after { content: ""; bottom: 8%; left: 4%; font-size: 20px; }
+body[data-theme-season="christmas"]::before { content: "❄  ✦  ❄"; color: #6aa7c9; }
+body[data-theme-season="christmas"]::after { content: "✦  ❄"; color: #d56e91; }
+body[data-theme-season="halloween"]::before { content: "☾  ✦  ◌"; color: #7b4a9d; }
+body[data-theme-season="halloween"]::after { content: "✦  ☾"; color: #df7e42; }
+body[data-theme-season="spring"]::before { content: "✿  ✧  ❀"; color: #65ad83; }
+body[data-theme-season="spring"]::after { content: "❀  ✿"; color: #e58bae; }
+body[data-theme-season="ocean"]::before { content: "≈  ≋  ≈"; color: #4e9ec4; }
+body[data-theme-season="ocean"]::after { content: "≈  ✦"; color: #6bb6cf; }
+body[data-theme-season="autumn"]::before { content: "❧  ✦  ❧"; color: #b87545; }
+body[data-theme-season="autumn"]::after { content: "❧  ✧"; color: #cf8c4f; }
+
 body[data-theme-style="clean"] {
   --card-radius: 10px;
   --control-radius: 8px;
@@ -370,6 +454,7 @@ body[data-theme-style="playful"] .theme-tool-button { border-radius: 50%; }
   .hero-actions { display: flex; align-items: center; justify-content: flex-start; margin-top: 19px; }
   .coach-pill { display: inline-flex; }
   .theme-panel { top: 52px; right: auto; left: 0; }
+  .season-options { grid-template-columns: 1fr; }
   h1 { font-size: 45px; }
   .form-controls, .worksheet-fields, .result-header, .app-footer { display: grid; grid-template-columns: 1fr; }
   .download-actions { display: flex; flex-wrap: wrap; }

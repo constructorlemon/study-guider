@@ -1,7 +1,7 @@
 'use strict';
 
 const STORAGE_KEY = 'study-guider-state-v1';
-const defaultTheme = { color: 'lavender', style: 'soft' };
+const defaultTheme = { color: 'lavender', style: 'soft', season: 'auto' };
 const starterState = {
   recentQuestions: [
     {
@@ -31,6 +31,7 @@ function readState() {
         theme: {
           color: saved.theme?.color || defaultTheme.color,
           style: saved.theme?.style || defaultTheme.style,
+          season: saved.theme?.season || defaultTheme.season,
         },
       };
     }
@@ -72,9 +73,9 @@ function saveUpload(file) {
   return state;
 }
 
-function saveTheme(color, style) {
+function saveTheme(color, style, season) {
   const state = readState();
-  state.theme = { color, style };
+  state.theme = { color, style, season: season || defaultTheme.season };
   writeState(state);
   return state;
 }

@@ -7,8 +7,12 @@ let toastTimer;
 function applyTheme(theme) {
   const color = theme.color || 'lavender';
   const style = theme.style || 'soft';
+  const seasonChoice = theme.season || 'auto';
+  const activeSeason = seasonChoice === 'auto' ? currentSeason() : seasonChoice;
   document.body.dataset.themeColor = color;
   document.body.dataset.themeStyle = style;
+  document.body.dataset.themeSeason = activeSeason;
+  document.body.dataset.themeSeasonChoice = seasonChoice;
 
   document.querySelectorAll('.theme-swatch').forEach((button) => {
     const selected = button.dataset.themeColor === color;
@@ -20,6 +24,21 @@ function applyTheme(theme) {
     button.classList.toggle('selected', selected);
     button.setAttribute('aria-checked', String(selected));
   });
+  document.querySelectorAll('.season-option').forEach((button) => {
+    const selected = button.dataset.themeSeason === seasonChoice;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-checked', String(selected));
+  });
+}
+
+function currentSeason() {
+  const month = new Date().getMonth() + 1;
+  if (month === 10) return 'halloween';
+  if (month === 12) return 'christmas';
+  if (month >= 3 && month <= 5) return 'spring';
+  if (month >= 6 && month <= 8) return 'ocean';
+  if (month === 9 || month === 11) return 'autumn';
+  return 'everyday';
 }
 
 function closeThemePanel() {
@@ -204,7 +223,11 @@ document.addEventListener('click', (event) => {
 
 document.querySelectorAll('.theme-swatch').forEach((button) => {
   button.addEventListener('click', () => {
-    const theme = StudyStorage.saveTheme(button.dataset.themeColor, document.body.dataset.themeStyle || 'soft').theme;
+    const theme = StudyStorage.saveTheme(
+      button.dataset.themeColor,
+      document.body.dataset.themeStyle || 'soft',
+      document.body.dataset.themeSeasonChoice || 'auto',
+    ).theme;
     applyTheme(theme);
     showToast('Color saved.');
   });
@@ -212,9 +235,25 @@ document.querySelectorAll('.theme-swatch').forEach((button) => {
 
 document.querySelectorAll('.style-option').forEach((button) => {
   button.addEventListener('click', () => {
-    const theme = StudyStorage.saveTheme(document.body.dataset.themeColor || 'lavender', button.dataset.themeStyle).theme;
+    const theme = StudyStorage.saveTheme(
+      document.body.dataset.themeColor || 'lavender',
+      button.dataset.themeStyle,
+      document.body.dataset.themeSeasonChoice || 'auto',
+    ).theme;
     applyTheme(theme);
     showToast('Style saved.');
+  });
+});
+
+document.querySelectorAll('.season-option').forEach((button) => {
+  button.addEventListener('click', () => {
+    const theme = StudyStorage.saveTheme(
+      document.body.dataset.themeColor || 'lavender',
+      document.body.dataset.themeStyle || 'soft',
+      button.dataset.themeSeason,
+    ).theme;
+    applyTheme(theme);
+    showToast(button.dataset.themeSeason === 'auto' ? 'Seasonal mode saved.' : 'Season saved.');
   });
 });
 
