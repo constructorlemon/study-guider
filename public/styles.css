@@ -17,6 +17,20 @@
   --sidebar-start: #cbbdf2;
   --sidebar-mid: #b6c9f0;
   --sidebar-end: #f7e6b0;
+  --season-wash: rgba(255, 255, 255, .28);
+  --decor-color-a: #ee9fbe;
+  --decor-color-b: #8a78d3;
+  --decor-color-c: #f5d88d;
+  --decor-one: "✦";
+  --decor-two: "✧";
+  --decor-three: "●";
+  --decor-four: "✦";
+  --decor-five: "✧";
+  --decor-six: "●";
+  --decor-seven: "✦";
+  --decor-eight: "✧";
+  --decor-nine: "●";
+  --decor-ten: "✦";
   --card-radius: 19px;
   --control-radius: 11px;
   --shadow: 0 18px 45px rgba(35, 57, 63, 0.08);
@@ -31,10 +45,12 @@ body {
   margin: 0;
   min-width: 320px;
   background:
+    linear-gradient(125deg, var(--season-wash), transparent 46%),
     radial-gradient(circle at 10% 0%, var(--page-yellow), transparent 22rem),
     radial-gradient(circle at 84% 3%, var(--page-pink), transparent 28rem),
     radial-gradient(circle at 55% 90%, var(--page-blue), transparent 30rem),
-    var(--soft);
+    linear-gradient(135deg, var(--soft), #ffffff 52%, var(--soft));
+  background-attachment: fixed;
 }
 
 button, input, textarea, select { font: inherit; }
@@ -346,79 +362,179 @@ body[data-theme-color="white"] {
 }
 
 body[data-theme-season="christmas"] {
-  --page-yellow: rgba(255, 220, 190, .35);
-  --page-pink: rgba(244, 183, 201, .26);
-  --page-blue: rgba(195, 225, 255, .34);
-  --sidebar-start: #d9eefb;
-  --sidebar-mid: #f4c5d5;
-  --sidebar-end: #d8efda;
-  --teal: #3e927b;
-  --teal-dark: #2f735f;
-  --aqua: #e2f5ed;
+  --soft: #fffafd;
+  --page-yellow: rgba(255, 232, 139, .66);
+  --page-pink: rgba(255, 160, 196, .52);
+  --page-blue: rgba(143, 218, 255, .52);
+  --season-wash: rgba(255, 255, 255, .6);
+  --sidebar-start: #a9e7ff;
+  --sidebar-mid: #ffb6d0;
+  --sidebar-end: #bcebbd;
+  --teal: #319b72;
+  --teal-dark: #287655;
+  --aqua: #d9f8ea;
+  --decor-color-a: #4ea9d1;
+  --decor-color-b: #df6f9b;
+  --decor-color-c: #efb83e;
+  --decor-one: "❄";
+  --decor-two: "✦";
+  --decor-three: "🎁";
+  --decor-four: "❄";
+  --decor-five: "✧";
+  --decor-six: "●";
+  --decor-seven: "❅";
+  --decor-eight: "✦";
+  --decor-nine: "🎄";
+  --decor-ten: "❄";
 }
 
 body[data-theme-season="halloween"] {
-  --page-yellow: rgba(255, 190, 100, .34);
-  --page-pink: rgba(217, 170, 239, .34);
-  --page-blue: rgba(96, 74, 135, .24);
-  --sidebar-start: #d9b3e8;
-  --sidebar-mid: #f5bc93;
-  --sidebar-end: #33284f;
-  --teal: #9c5bb7;
-  --teal-dark: #714183;
-  --aqua: #f0dcfb;
+  --soft: #fff9ff;
+  --page-yellow: rgba(255, 180, 70, .7);
+  --page-pink: rgba(222, 155, 255, .58);
+  --page-blue: rgba(118, 91, 186, .34);
+  --season-wash: rgba(255, 255, 255, .4);
+  --sidebar-start: #dfa4ff;
+  --sidebar-mid: #ffb56f;
+  --sidebar-end: #8060b9;
+  --teal: #b458d5;
+  --teal-dark: #7b3c9d;
+  --aqua: #f7d8ff;
+  --decor-color-a: #ff8f45;
+  --decor-color-b: #9a5bc4;
+  --decor-color-c: #e4a4ff;
+  --decor-one: "🎃";
+  --decor-two: "☾";
+  --decor-three: "✦";
+  --decor-four: "🕷";
+  --decor-five: "●";
+  --decor-six: "✧";
+  --decor-seven: "🦇";
+  --decor-eight: "☾";
+  --decor-nine: "✦";
+  --decor-ten: "🎃";
 }
 
 body[data-theme-season="spring"] {
-  --page-yellow: rgba(250, 233, 160, .32);
-  --page-pink: rgba(247, 195, 214, .28);
-  --page-blue: rgba(181, 226, 203, .38);
-  --sidebar-start: #c9efd7;
-  --sidebar-mid: #e8c8ee;
-  --sidebar-end: #fff0b4;
-  --teal: #67a982;
-  --teal-dark: #4d8666;
-  --aqua: #e2f6e7;
+  --soft: #fcfff8;
+  --page-yellow: rgba(255, 235, 112, .68);
+  --page-pink: rgba(255, 166, 209, .52);
+  --page-blue: rgba(140, 233, 190, .5);
+  --season-wash: rgba(255, 255, 255, .58);
+  --sidebar-start: #aef0c8;
+  --sidebar-mid: #f0bce8;
+  --sidebar-end: #ffe98d;
+  --teal: #55a970;
+  --teal-dark: #3e8052;
+  --aqua: #d8f8dd;
+  --decor-color-a: #ec82ad;
+  --decor-color-b: #64b878;
+  --decor-color-c: #efc84c;
+  --decor-one: "🌸";
+  --decor-two: "✿";
+  --decor-three: "❀";
+  --decor-four: "🦋";
+  --decor-five: "✧";
+  --decor-six: "☘";
+  --decor-seven: "🌸";
+  --decor-eight: "✿";
+  --decor-nine: "♡";
+  --decor-ten: "❀";
 }
 
 body[data-theme-season="ocean"] {
-  --page-yellow: rgba(240, 232, 164, .25);
-  --page-pink: rgba(191, 205, 242, .24);
-  --page-blue: rgba(120, 196, 235, .5);
-  --sidebar-start: #a9dff3;
-  --sidebar-mid: #b7c8f2;
-  --sidebar-end: #cbeedc;
-  --teal: #4f9ec0;
-  --teal-dark: #387c9d;
-  --aqua: #dff4ff;
+  --soft: #f3fcff;
+  --page-yellow: rgba(255, 239, 118, .54);
+  --page-pink: rgba(170, 184, 255, .44);
+  --page-blue: rgba(59, 203, 245, .66);
+  --season-wash: rgba(255, 255, 255, .48);
+  --sidebar-start: #80e5f4;
+  --sidebar-mid: #9dbbff;
+  --sidebar-end: #a8efd1;
+  --teal: #319bc0;
+  --teal-dark: #277796;
+  --aqua: #d5f8ff;
+  --decor-color-a: #2e9cc4;
+  --decor-color-b: #6e81df;
+  --decor-color-c: #f0c949;
+  --decor-one: "≈";
+  --decor-two: "✦";
+  --decor-three: "🐚";
+  --decor-four: "≈";
+  --decor-five: "◌";
+  --decor-six: "✧";
+  --decor-seven: "≈";
+  --decor-eight: "🐚";
+  --decor-nine: "✦";
+  --decor-ten: "≈";
 }
 
 body[data-theme-season="autumn"] {
-  --page-yellow: rgba(246, 205, 116, .44);
-  --page-pink: rgba(238, 174, 170, .3);
-  --page-blue: rgba(197, 180, 222, .25);
-  --sidebar-start: #f3c98e;
-  --sidebar-mid: #eab1b4;
-  --sidebar-end: #cbc2e7;
-  --teal: #b27d54;
-  --teal-dark: #8e5e3d;
-  --aqua: #fff0d7;
+  --soft: #fffaf1;
+  --page-yellow: rgba(255, 196, 71, .72);
+  --page-pink: rgba(244, 151, 143, .5);
+  --page-blue: rgba(187, 154, 232, .38);
+  --season-wash: rgba(255, 255, 255, .46);
+  --sidebar-start: #ffd078;
+  --sidebar-mid: #ff9f91;
+  --sidebar-end: #bda3e6;
+  --teal: #c1713e;
+  --teal-dark: #92502f;
+  --aqua: #ffecd0;
+  --decor-color-a: #e2753f;
+  --decor-color-b: #b15d9c;
+  --decor-color-c: #e9b63d;
+  --decor-one: "🍂";
+  --decor-two: "❧";
+  --decor-three: "✦";
+  --decor-four: "🍁";
+  --decor-five: "●";
+  --decor-six: "✧";
+  --decor-seven: "🍂";
+  --decor-eight: "❧";
+  --decor-nine: "✦";
+  --decor-ten: "🍁";
 }
 
 .app-shell { position: relative; z-index: 1; }
-body::before, body::after { position: fixed; z-index: 0; pointer-events: none; opacity: .28; font-family: Georgia, serif; letter-spacing: .55em; }
-body::before { content: ""; top: 11%; right: 3%; font-size: 24px; }
-body::after { content: ""; bottom: 8%; left: 4%; font-size: 20px; }
-body[data-theme-season="christmas"]::before { content: "❄  ✦  ❄"; color: #6aa7c9; }
-body[data-theme-season="christmas"]::after { content: "✦  ❄"; color: #d56e91; }
-body[data-theme-season="halloween"]::before { content: "☾  ✦  ◌"; color: #7b4a9d; }
-body[data-theme-season="halloween"]::after { content: "✦  ☾"; color: #df7e42; }
-body[data-theme-season="spring"]::before { content: "✿  ✧  ❀"; color: #65ad83; }
-body[data-theme-season="spring"]::after { content: "❀  ✿"; color: #e58bae; }
-body[data-theme-season="ocean"]::before { content: "≈  ≋  ≈"; color: #4e9ec4; }
-body[data-theme-season="ocean"]::after { content: "≈  ✦"; color: #6bb6cf; }
-body[data-theme-season="autumn"]::before { content: "❧  ✦  ❧"; color: #b87545; }
-body[data-theme-season="autumn"]::after { content: "❧  ✧"; color: #cf8c4f; }
+body::before, body::after { position: fixed; z-index: 0; pointer-events: none; opacity: .2; font-family: Georgia, serif; letter-spacing: .55em; }
+body::before { content: "✦  ✧  ✦"; top: 11%; right: 3%; color: var(--decor-color-a); font-size: 24px; }
+body::after { content: "✧  ✦"; bottom: 8%; left: 4%; color: var(--decor-color-b); font-size: 20px; }
+
+.season-decor { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.season-decor span { position: absolute; display: grid; width: 52px; height: 52px; place-items: center; color: var(--decor-color-a); font-family: Georgia, serif; font-size: clamp(22px, 3vw, 38px); line-height: 1; opacity: .82; text-shadow: 0 5px 13px rgba(81, 69, 111, .13); animation: season-float 7s ease-in-out infinite; }
+.season-decor span::before { content: var(--decor-one); }
+.season-decor .decor-two::before { content: var(--decor-two); }
+.season-decor .decor-three::before { content: var(--decor-three); }
+.season-decor .decor-four::before { content: var(--decor-four); }
+.season-decor .decor-five::before { content: var(--decor-five); }
+.season-decor .decor-six::before { content: var(--decor-six); }
+.season-decor .decor-seven::before { content: var(--decor-seven); }
+.season-decor .decor-eight::before { content: var(--decor-eight); }
+.season-decor .decor-nine::before { content: var(--decor-nine); }
+.season-decor .decor-ten::before { content: var(--decor-ten); }
+.season-decor .decor-two, .season-decor .decor-five, .season-decor .decor-eight { color: var(--decor-color-b); font-size: clamp(18px, 2.3vw, 29px); animation-delay: -2s; }
+.season-decor .decor-three, .season-decor .decor-six, .season-decor .decor-nine { color: var(--decor-color-c); animation-delay: -4s; }
+.decor-one { top: 10%; left: 4%; transform: rotate(-12deg); }
+.decor-two { top: 18%; left: 29%; transform: rotate(18deg); }
+.decor-three { top: 7%; right: 24%; transform: rotate(-8deg); }
+.decor-four { top: 29%; right: 5%; transform: rotate(13deg); }
+.decor-five { top: 48%; left: 4%; transform: rotate(-18deg); }
+.decor-six { top: 56%; right: 8%; transform: rotate(12deg); }
+.decor-seven { bottom: 12%; left: 18%; transform: rotate(16deg); }
+.decor-eight { bottom: 8%; right: 26%; transform: rotate(-14deg); }
+.decor-nine { bottom: 21%; right: 4%; transform: rotate(8deg); }
+.decor-ten { bottom: 5%; left: 48%; transform: rotate(-9deg); }
+body[data-theme-season="everyday"] .season-decor { display: none; }
+
+@keyframes season-float {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-decor span { animation: none; }
+}
 
 body[data-theme-style="clean"] {
   --card-radius: 10px;
